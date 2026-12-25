@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 1500'%3E%3Crect width='1500' height='1500' rx='330' fill='%230b0d17'/%3E%3Cg transform='translate(190 383) scale(1.25)'%3E%3Cpath fill='white' d='M0 807 248 104H521L769 807H553L384 227L216 807ZM195 645V486H571V645Z'/%3E%3Cpath fill='%23f0444f' d='M814 637h170v170h-170Z'/%3E%3C/g%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){document.documentElement.classList.add('js');addEventListener('load',()=>{if(!document.documentElement.dataset.ok)document.documentElement.classList.remove('js')})}</script>
 <style>
 :root{color-scheme:dark;--bg:#000000;--a:#c20000;--b:#ff7308;--c:#ffffff;--d:#ff7308;--k:var(--a);--panel:color-mix(in srgb,var(--bg) 94%,#fff);--line:color-mix(in srgb,var(--bg) 83%,#fff);--field:color-mix(in srgb,var(--bg) 90%,#fff);--deep:color-mix(in srgb,var(--bg) 60%,#000);--ink:#fff;--soft:#c2c2c2;--mute:#7a7a7a;--disp:'Chakra Petch',system-ui,sans-serif;--body:'Chakra Petch',system-ui,sans-serif;--hk:.94;--ls:-.02em;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -403,7 +403,39 @@ footer{position:relative;background:var(--bg)}footer>section{position:relative;p
 .fx-card{position:absolute;inset:0 0 auto;height:var(--fvh);display:none}.fx-edge{position:absolute;z-index:3;left:0;right:0;height:var(--fvh);display:none;border:1px solid #ffffff59;border-radius:30px}.fx-box,.fx-x,.fx-y{pointer-events:none}.fx-y>:not(.fx-edge){pointer-events:auto;min-width:0}
 .fx-y>.cert-sec{padding-top:clamp(84px,8vw,112px)}#nav{z-index:40}
 @media print{.fx-box,.fx-x,.fx-y{position:static!important;transform:none!important;margin:0!important}.fx-box::after,.fx-x::after{display:none}}
-</style></head><body>
+/* Loading screen. The last animation opens the page even if the script below never runs. */
+#load{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:26px;background:#000;touch-action:none;transition:opacity .45s,visibility .45s;animation:load-out .4s 10s forwards!important}
+#load.done{opacity:0;visibility:hidden}
+#load svg{display:block;width:clamp(170px,46vw,250px);height:auto;fill:#fff}#load .dot{fill:#c20000}
+#load .load-bar{width:clamp(200px,58vw,320px);height:6px;border-radius:6px;background:#2e2e2e;overflow:hidden}
+#load .load-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c20000,#ff7308);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+#load output{font:500 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c2c2c2;font-variant-numeric:tabular-nums}
+@keyframes load-out{to{opacity:0;visibility:hidden}}
+@media print{#load{display:none}}
+</style><noscript><style>#load{display:none}</style></noscript></head><body>
+<div id="load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 3461 997" aria-hidden="true"><path d="M0 807 248 104H521L769 807H553L384 227L216 807ZM195 645V486H571V645ZM974 821Q906 821 857 788Q809 755 783 693Q758 631 758 542Q758 453 784 391Q809 330 858 298Q908 266 978 266Q1041 266 1083 294Q1125 322 1155 383L1136 381V75H1331V807H1146V704L1147 711Q1117 768 1074 794Q1032 821 974 821ZM1052 678Q1080 678 1101 662Q1123 647 1135 617Q1147 587 1147 544Q1147 478 1120 443Q1094 409 1053 409Q1010 409 986 446Q962 483 962 546Q962 607 985 642Q1009 678 1052 678ZM1425 807V280H1620V807ZM1523 237Q1467 237 1436 205Q1404 174 1404 119Q1404 63 1436 32Q1467 0 1523 0Q1578 0 1610 32Q1641 63 1641 119Q1641 174 1610 205Q1578 237 1523 237ZM1893 807Q1812 807 1775 772Q1737 738 1737 667V416H1669V280H1737V182L1933 133V280H2024V416H1933V643Q1933 659 1937 665Q1942 670 1957 670H2038V807ZM2147 997V861H2242Q2254 861 2260 857Q2265 854 2269 843L2287 797L2279 862L2035 280H2254L2366 659H2354L2465 280H2683L2443 889Q2417 954 2375 976Q2333 997 2272 997ZM2859 820Q2810 820 2764 805Q2719 789 2690 754Q2660 718 2660 659Q2660 595 2697 556Q2734 516 2799 498Q2865 480 2951 480H3015L3006 497V466Q3006 422 2992 403Q2978 385 2946 385Q2915 385 2899 401Q2883 418 2876 453L2684 424Q2695 379 2726 343Q2756 307 2813 286Q2869 265 2957 265Q3031 265 3086 286Q3140 307 3170 360Q3200 413 3200 512V643Q3200 660 3205 665Q3210 670 3225 670H3244V807H3161Q3086 807 3050 772Q3015 737 3015 667V652L3051 669Q3046 690 3035 716Q3025 742 3004 766Q2983 789 2948 805Q2913 820 2859 820ZM2919 697Q2948 697 2968 684Q2987 672 2998 649Q3008 627 3008 597V580H2963Q2921 580 2898 591Q2876 602 2867 617Q2859 633 2859 647Q2859 654 2862 666Q2866 678 2879 687Q2891 697 2919 697Z"/><path class=dot d="M3296 642H3461V807H3296Z"/></svg><div class="load-bar"><i></i></div><output aria-hidden="true">0%</output></div>
+<script>
+// Counts what has really arrived: the page, the fonts, then the images. Opens after 5 seconds at the latest.
+window.LOADING=new Promise(open=>{
+  const box=document.getElementById('load'),label=box.querySelector('output'),MIN=1100,MAX=5000;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,start=performance.now();
+  let goal=.3,shown=0,last=start;
+  const reach=v=>{goal=Math.max(goal,v)};
+  addEventListener('DOMContentLoaded',()=>{reach(.6);document.fonts?.ready.then(()=>reach(.8))});
+  addEventListener('load',()=>reach(1));
+  for(const e of['wheel','touchmove'])box.addEventListener(e,x=>x.preventDefault(),{passive:false});
+  const step=now=>{
+    if(now-start>MAX)goal=1;
+    shown=Math.min(goal,shown+Math.min(now-last,60)/(calm?300:MIN));last=now;
+    const n=Math.floor(shown*100+.001);
+    box.style.setProperty('--p',shown);label.value=n+'%';box.setAttribute('aria-valuenow',n);
+    if(shown<1)return requestAnimationFrame(step);
+    setTimeout(()=>{box.classList.add('done');open();setTimeout(()=>box.remove(),600)},calm?0:180);
+  };
+  requestAnimationFrame(step);
+});
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <nav aria-label="Main" id="nav"><div class="tbar"><a class="me" href="#top" aria-label="Aditya Jain, AI and ML engineer. Back to the top"><svg viewBox="0 0 3461 997" aria-hidden="true"><path d="M0 807 248 104H521L769 807H553L384 227L216 807ZM195 645V486H571V645ZM974 821Q906 821 857 788Q809 755 783 693Q758 631 758 542Q758 453 784 391Q809 330 858 298Q908 266 978 266Q1041 266 1083 294Q1125 322 1155 383L1136 381V75H1331V807H1146V704L1147 711Q1117 768 1074 794Q1032 821 974 821ZM1052 678Q1080 678 1101 662Q1123 647 1135 617Q1147 587 1147 544Q1147 478 1120 443Q1094 409 1053 409Q1010 409 986 446Q962 483 962 546Q962 607 985 642Q1009 678 1052 678ZM1425 807V280H1620V807ZM1523 237Q1467 237 1436 205Q1404 174 1404 119Q1404 63 1436 32Q1467 0 1523 0Q1578 0 1610 32Q1641 63 1641 119Q1641 174 1610 205Q1578 237 1523 237ZM1893 807Q1812 807 1775 772Q1737 738 1737 667V416H1669V280H1737V182L1933 133V280H2024V416H1933V643Q1933 659 1937 665Q1942 670 1957 670H2038V807ZM2147 997V861H2242Q2254 861 2260 857Q2265 854 2269 843L2287 797L2279 862L2035 280H2254L2366 659H2354L2465 280H2683L2443 889Q2417 954 2375 976Q2333 997 2272 997ZM2859 820Q2810 820 2764 805Q2719 789 2690 754Q2660 718 2660 659Q2660 595 2697 556Q2734 516 2799 498Q2865 480 2951 480H3015L3006 497V466Q3006 422 2992 403Q2978 385 2946 385Q2915 385 2899 401Q2883 418 2876 453L2684 424Q2695 379 2726 343Q2756 307 2813 286Q2869 265 2957 265Q3031 265 3086 286Q3140 307 3170 360Q3200 413 3200 512V643Q3200 660 3205 665Q3210 670 3225 670H3244V807H3161Q3086 807 3050 772Q3015 737 3015 667V652L3051 669Q3046 690 3035 716Q3025 742 3004 766Q2983 789 2948 805Q2913 820 2859 820ZM2919 697Q2948 697 2968 684Q2987 672 2998 649Q3008 627 3008 597V580H2963Q2921 580 2898 591Q2876 602 2867 617Q2859 633 2859 647Q2859 654 2862 666Q2866 678 2879 687Q2891 697 2919 697Z"/><path class=dot d="M3296 642H3461V807H3296Z"/></svg><span>AI and ML engineer</span></a>
 <div class="links" id="links"><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19.5 7"/></svg>Projects<em aria-hidden="true"></em></a><a href="#stack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19.5 7"/></svg><span class="lg">Tech stack</span><span class="sm">Stack</span><em aria-hidden="true"></em></a><a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19.5 7"/></svg>Experience<em aria-hidden="true"></em></a><a href="#certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19.5 7"/></svg>Certification<em aria-hidden="true"></em></a><a href="#contact" class="last"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19.5 7"/></svg>Contact<em aria-hidden="true"></em></a><span class="run" aria-hidden="true"><i></i></span></div>
 <a class="cta" href="#contact">Contact</a>
@@ -881,7 +913,7 @@ const rest=()=>wait(()=>held||!seen||$('about').open?rest():erase((at+1)%SAY.len
 const erase=to=>{if(n>0){n--;paint();wait(()=>erase(to),24)}else{turn(to);paint();wait(type,260)}};
 const pick=i=>{if(still){turn(i);n=all();return paint()}if(i!==at)erase(i)};
 tabs.forEach((j,i)=>{for(const e of['pointerenter','focus'])j.addEventListener(e,()=>{held=true;pick(i)});for(const e of['pointerleave','blur'])j.addEventListener(e,()=>{held=false})});
-requestAnimationFrame(()=>{turn(0,440);if(still){n=all();paint()}});if(!still){paint();wait(type,700);new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe($('say'))}}
+if(still)requestAnimationFrame(()=>{turn(0);n=all();paint()});else{paint();Promise.resolve(window.LOADING).then(()=>requestAnimationFrame(()=>{turn(0,440);wait(type,700)}));new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe($('say'))}}
 
 // Intro sphere: 60 plain dots on a ball. Point at one and it grows, while lines run out from it to its neighbours. The neighbours come from the smallest shell that holds every dot (a convex hull).
 {const hero=$('top'),cv=$('shape'),g=cv.getContext('2d'),tip=$('tip'),TAU=Math.PI*2,N=60;
