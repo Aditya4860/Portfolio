@@ -8,6 +8,7 @@ It is one static page in plain HTML, CSS and JavaScript, with no build step.
 
 - `index.html`: the whole page, with its styles and scripts
 - `img/`: project screenshots
+- `Aditya-Jain-Resume.pdf`: my resume
 - `certificates/`: certificate files, and `certificates.js`, the list the certificates section is built from
 
 ## Run it on your computer
